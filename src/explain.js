@@ -95,6 +95,8 @@ function planFor (stub) {
     case 'thenCallback': return 'callback'
     case 'thenResolve': return 'resolve'
     case 'thenReject': return 'reject'
+    case 'thenThrow': return 'throw'
+    case 'thenDo': return 'call'
     default: return 'return'
   }
 }

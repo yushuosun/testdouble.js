@@ -148,6 +148,19 @@ module.exports = {
       isTestDouble: true
     })
   },
+  'describes a throw stubbing as throwing' () {
+    td.when(testDouble('throws')).thenThrow(new Error('boom'))
+
+    assert.match(td.explain(testDouble).description, /then throw `"Error: boom"`\./)
+    assert.throws(() => testDouble('throws'), /boom/)
+  },
+  'describes an action stubbing as calling its function' () {
+    const action = () => 42
+    td.when(testDouble('computes')).thenDo(action)
+
+    assert.match(td.explain(testDouble).description, /then call /)
+    assert.equal(testDouble('computes'), 42)
+  },
   'passed a non-test double' () {
     testDouble = 42
 
